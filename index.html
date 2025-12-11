@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Card</title>
+    <style>
+        /* Body and card styling */
+        body {
+            background-color: #1e1e1e;
+            color: #f0f0f0;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Hidden by default until countdown finishes */
+        .birthdayCard {
+            
+            display: none; /* Hide by default */
+        }
+
+        .birthdayCard.show {
+            display: block; /* Show after countdown */
+        }
+
+        .birthdayCard:hover {
+            transform: rotateY(180deg);
+        }
+
+      
+        .cardFront {
+            background-color: #ffe6f0;
+        }
+
+      
+       
+
+        .time-box {
+            text-align: center;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Countdown Timer Section -->
+    <div  class="container"  id="countdown">
+        <h2 style="color: aqua; font-size: 45px;">Countdown</h2>
+        <div class="time-box">
+            
+            <span id="days" style="font-size: 34px;"></span> <h3>Days</h3>
+      
+        </div>
+        <div class="time-box">
+            <span id="hours" style="font-size: 34px;"></span>
+            <h3>Hours</h3>
+           
+        </div>
+        <div class="time-box">
+            <span id="minutes" style="font-size: 34px;"></span>
+           
+            <h3>Minutes</h3>
+        </div>
+        <div class="time-box">
+            <span id="seconds" style="font-size: 34px;"></span>
+                      <h3>Seconds</h3>
+        </div>
+    </div>
+
+    <!-- Birthday Card Section (hidden by default) -->
+    <div class="body">
+        <div class="birthdayCard" onmouseover="confetti()">
+            <div class="cardFront">
+                <img src="ballon.png" class="balloons" alt="balloons" />
+                <img src="hat.png" alt="bdHat" class="bdHat" />
+                <img src="R.png" alt="cake" class="cake" />
+                <h2 class="happy">Happy Birthday to you!!</h2>
+            </div>
+            <div class="cardInside">
+                <h3 class="back">HAPPY BIRTHDAY 莲!</h3> 
+                <p>12月11日</p> <p>Happy Birthday 莲!  🎉🎂 祝新岁里能守住心底的热爱🔥，敢奔赴未知的精彩🚀，日子松弛又有光🌿，麻烦少少、快乐多多✨。不用刻意追赶节奏，却能在自己的步调里收获惊喜🎁，偶尔偷懒☕、偶尔放空都无妨，永远保持对生活的好奇与热忱🌍，被温暖与善意包围❤️，每一岁都活得自在、热烈又丰盈，就像你钟爱的查谟群山般壮阔耀眼⛰️，眼底常映漫天星光🌟！</p> <p>🏞️🌟 <br>Good morning, oh and in case I don't see ya, good afternoon, good evening, and good night! 🎉🎂</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Script -->
+    <script src='https://cdn.jsdelivr.net/npm/canvas-confetti@1/dist/confetti.browser.min.js'></script>
+    <script>
+        // Confetti from both sides
+        function confettiSide() {
+            var end = Date.now() + 3 * 1000; // Show confetti for 10 seconds
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Countdown Timer Script
+        const targetDate = new Date("December 11 , 2025 21:23:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const timeRemaining = targetDate - now;
+
+            const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = days;
+            document.getElementById("hours").textContent = hours;
+            document.getElementById("minutes").textContent = minutes;
+            document.getElementById("seconds").textContent = seconds;
+
+            if (timeRemaining < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("countdown").style.display = "none";
+                document.querySelector(".birthdayCard").classList.add("show");
+                confettiSide(); // Start confetti from both sides for 10 seconds
+            }
+        }
+
+        const countdownInterval = setInterval(updateCountdown, 1000);
+    </script>
+
+</body>
+</html>
